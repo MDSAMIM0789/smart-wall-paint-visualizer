@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-bgsoft text-slate-800 font-body antialiased;
+}
+h1, h2, h3, h4 { @apply font-display; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
+.glass {
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.5);
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-card bg-primary text-white font-semibold px-6 py-3 shadow-soft transition-all duration-300 hover:shadow-lift hover:-translate-y-0.5 active:translate-y-0;
+}
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-card bg-white text-primary font-semibold px-6 py-3 border border-slate-200 shadow-soft transition-all duration-300 hover:shadow-lift hover:-translate-y-0.5 active:translate-y-0;
+}
+.btn-accent {
+  @apply inline-flex items-center justify-center gap-2 rounded-card bg-accent text-white font-semibold px-6 py-3 shadow-soft transition-all duration-300 hover:shadow-lift hover:-translate-y-0.5;
+}
+.card {
+  @apply bg-white rounded-card shadow-soft border border-slate-100 transition-all duration-300;
+}
+.section {
+  @apply max-w-7xl mx-auto px-6 md:px-10 py-20;
+}
+.focus-ring {
+  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+}
