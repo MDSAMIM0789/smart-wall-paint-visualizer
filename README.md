@@ -54,3 +54,58 @@ npm run dev
 - Magic Selection (AI segmentation) — placeholder per original brief ("Future Ready")
 - Real image compression/cropping pipeline
 - Wiring the frontend Color/Texture/Project calls to the live API (currently local mock state)
+
+project structure
+
+- smart-wall-paint-visualizer/
+├── index.html
+├── package.json
+├── package-lock.json
+├── postcss.config.js
+├── tailwind.config.js
+├── vite.config.js
+├── README.md
+├── .gitignore
+│
+├── src/                              ← Frontend (React + Vite)
+│   ├── main.jsx
+│   ├── App.jsx
+│   ├── index.css
+│   │
+│   ├── components/
+│   │   ├── common/                   → Loader.jsx, Modal.jsx, Skeleton.jsx, Toast.jsx
+│   │   ├── layout/                   → Navbar.jsx, Footer.jsx
+│   │   └── ui/                       → ColorSwatch.jsx, CompareSlider.jsx
+│   │
+│   ├── pages/
+│   │   ├── Home/
+│   │   │   ├── Home.jsx
+│   │   │   └── sections/             → Hero, HowItWorks, PopularColors, PopularTextures,
+│   │   │                                FeaturedDesigns, WhyChooseUs, Testimonials, FAQ, CTA
+│   │   ├── Login/Login.jsx
+│   │   ├── Register/Register.jsx
+│   │   ├── Dashboard/Dashboard.jsx
+│   │   ├── Colors/Colors.jsx
+│   │   ├── Textures/Textures.jsx
+│   │   ├── Projects/Projects.jsx
+│   │   ├── Visualizer/               → Visualizer.jsx, Toolbar.jsx, ColorPanel.jsx, CompareModal.jsx
+│   │   ├── Admin/Admin.jsx
+│   │   └── NotFound.jsx
+│   │
+│   ├── routes/AppRoutes.jsx
+│   ├── context/AppContext.jsx
+│   ├── hooks/useHistory.js
+│   ├── services/api.js               → Axios client (talks to backend)
+│   ├── data/                         → colors.js, textures.js, testimonials.js (mock/seed data)
+│   ├── utils/paintEngine.js          → Canvas paint-apply logic
+│   └── assets/
+│
+└── server/                           ← Backend (Node + Express + MongoDB)
+    ├── package.json
+    ├── .env.example
+    ├── uploads/                      → uploaded room photos
+    └── src/
+        ├── index.js                  → server entry point
+        ├── middleware/auth.js        → JWT auth check
+        ├── models/                   → User.js, Project.js, Color.js, Texture.js
+        └── routes/                   → auth.js, colors.js, textures.js, projects.js, upload.js
